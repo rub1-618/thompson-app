@@ -1,6 +1,6 @@
 # Thompson
 
-A local-first AI-assistant which speaks and texts in english and is supported on Linux + Windows.
+A local-oriented AI-assistant which speaks and texts in english and is supported on Linux + Windows.
 
 ![build](https://github.com/rub1-618/thompson-app/actions/workflows/build.yml/badge.svg)
 
@@ -64,7 +64,6 @@ P.S.: When specifying the whisper model select the ABSOLUTE path for it to work.
 - xcap
 
 # Roadmap ( v0.2.0 ):
-- more languages support
 - barge-in
 - audio i/o selection
 - win32-window
