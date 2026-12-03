@@ -6,8 +6,8 @@ use tokio::sync::mpsc::UnboundedSender;
 use std::collections::BTreeSet;
 
 const CMD_THRESHOLD: f64 = 0.55;
-const CANCEL_PHRASES: [&str; 3] = [ "no", "cancel", "negative" ];
-const CONFIRM_PHRASES: [&str; 3] = [ "yes", "ok", "affirmative" ];
+const CANCEL_PHRASES: [&str; 6] = [ "no", "cancel", "negative", "ні", "скасуй", "відміна" ];
+const CONFIRM_PHRASES: [&str; 6] = [ "yes", "ok", "affirmative", "так", "добре", "гаразд" ];
 const CANCEL_THRESHOLD: f64 = 0.8;
 const CONFIRM_THRESHOLD: f64 = 0.8;
 
@@ -126,17 +126,21 @@ fn find_custom(text: &str, store: &MemoryStore) -> Option<(String, String)> {
 
 fn run_custom(name: &str, path: &str) -> String {
     match tokio::process::Command::new("sh").arg("-c").arg(path).spawn() {
-        Ok(_) => format!("Doing '{name}'."),
-        Err(_) => format!("Could not do '{name}'."),
+        Ok(_) => format!("Виконую '{name}'."),
+        Err(_) => format!("Не вдалося виконати '{name}'."),
     }
 }
 
 fn parse_reminder(text: &str) -> (u64, String) {
-    const SKIP: [&str; 11] = [
+    const SKIP: [&str; 23] = [
         "set", "a", "remind",  
         "me", "reminder", 
         "через", "in", "after",
         "min", "mins", "minutes", 
+        "через", "нагадай", "мені",
+        "нагадування", "таймер", "постав",
+        "після", "хвилин", "хвилини",
+        "хвилину", "хв", "щоб",
     ];
     let mut minutes: Option<u64> = None;
     let mut label_words: Vec<&str> = Vec::new();
@@ -162,8 +166,8 @@ fn parse_reminder(text: &str) -> (u64, String) {
 }
 
 fn strip_dictation_trigger(text: &str) -> &str {
-    const TRIGGERS: [&str; 3] = [
-        "type", "write", "input",
+    const TRIGGERS: [&str; 6] = [
+        "type", "write", "input", "напиши", "набери", "введи"
     ];
     let lower= text.to_lowercase();
     for trigger in TRIGGERS {
@@ -176,7 +180,7 @@ fn strip_dictation_trigger(text: &str) -> &str {
 
 fn continue_dictation(text: &str) -> String {
     if match_whole_phrase(text, &CANCEL_PHRASES, CANCEL_THRESHOLD) {
-        return "Canceled.".to_string();
+        return "Скасовано.".to_string();
     }
     crate::auto::dictate(text)
 }

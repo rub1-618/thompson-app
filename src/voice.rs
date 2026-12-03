@@ -11,11 +11,11 @@ const SPEECH_END: f32 = 0.004;
 const SILENCE_MS: usize = 800;
 const IN_RATE: usize = 48000;
 const OUT_RATE: usize = 16000;
-const WAKE_WORDS: [&str; 5] = ["tom", "tomi", "тому", "tom", "thompson"]; // дом + тому -- for better model perfomance
-const STOP_WORDS: [&str; 4] = ["stop", "stop speaking", "shut up", "silence"];
-const FILLERS: [&str; 11] = [
-    "tom", "tomi", "тому", "tom", "thompson", "say", "tell",
-    "please", "can", "you", "pls"
+const WAKE_WORDS: [&str; 8] = ["tom", "tomi", "тому", "tom", "thompson", "том", "тома", "томпсон"]; // дом + тому -- for better model perfomance
+const STOP_WORDS: [&str; 7] = ["stop", "stop speaking", "shut up", "silence", "стоп", "замовкни", "тихо"];
+const FILLERS: [&str; 14] = [
+    "thompson", "say", "tell", "please", "can", "you", "pls",
+    "том", "тома", "томпсон", "скажи", "розкажи", "будь ласка", "можеш",
 ];
 const WAKE_THRESHOLD: f64 = 0.55;
 const STOP_THRESHOLD: f64 = 0.80;
@@ -102,7 +102,7 @@ fn rms(buf: &[f32]) -> f32 {
 
 fn transcribe(state: &mut whisper_rs::WhisperState, audio: &[f32]) -> String {
     let mut params = FullParams::new(SamplingStrategy::Greedy { best_of: 1 });
-    params.set_language(Some("en"));
+    params.set_language(Some("uk"));
     params.set_print_special(false);
     params.set_print_progress(false);
     params.set_print_realtime(false);
