@@ -4,7 +4,6 @@ use crate::commands::{CMDS, Command};
 use rapidfuzz::fuzz::ratio;
 use tokio::sync::mpsc::UnboundedSender;
 use std::collections::BTreeSet;
-use std::u64;
 
 const CMD_THRESHOLD: f64 = 0.55;
 const CANCEL_PHRASES: [&str; 3] = [ "no", "cancel", "negative" ];

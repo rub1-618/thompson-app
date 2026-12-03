@@ -77,20 +77,20 @@ pub async fn ask_ollama(prompt: &str, history: &[HistoryEntry], settings: &Setti
         .await {
             Ok(r) => r,
             Err(e) => if e.is_connect() {
-                return "Ollama недоступна. Перевір що сервіс запущений.".to_string();
+                return "Ollama unreachable. Check whether the servise is launched.".to_string();
             } else {
-                return "Ollama: помилка запиту.".to_string()
+                return "Ollama: request error.".to_string()
             }
         };
 
     let parsed: ChatResponse = match response.json().await {
         Ok(p) => p,
-        Err(_) => return "Ollama: помилка запиту.".to_string(),
+        Err(_) => return "Ollama: request error.".to_string(),
     };
 
     let text = parsed.message.content.trim().to_string();
     if text.is_empty() {
-        "Не вдалось отримати відповідь.".to_string()
+        "Unable to get the output.".to_string()
     } else { text }
 }
 

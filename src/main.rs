@@ -187,7 +187,7 @@ fn main() {
     let (voice_tx, mut voice_rx) = tokio::sync::mpsc::unbounded_channel::<voice::VoiceEvent>();
 
     let store = tauri::async_runtime::block_on(MemoryStore::load())
-        .expect("не вдалось завантажити memory/");
+        .expect("unable to load memory/");
     let dispatcher = Dispatcher::new(tx);
     let voice = store.settings.map.get("tts_voice")
         .and_then(|v| v.as_str()).unwrap_or("").to_string();
