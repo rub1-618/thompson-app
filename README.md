@@ -1,6 +1,6 @@
 # Thompson
 
-A local-oriented AI-assistant which speaks and texts in ukranian and is supported on Linux + Windows.
+A local-oriented AI-assistant which speaks and texts in ukrainian and is supported on Linux + Windows.
 
 ![build](https://github.com/rub1-618/thompson-app/actions/workflows/build.yml/badge.svg)
 
