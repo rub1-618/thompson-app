@@ -4,11 +4,11 @@ const { listen } = window.__TAURI__.event;
 const input = document.getElementById("cmd");
 const log = document.getElementById("log");
 const STATUS_LABELS = {
-    listening:  "Listening",
-    processing: "Working on it...",
-    wake:       "Yep?",
+    listening:  "Слухаю...",
+    processing: "Працюю...",
+    wake:       "Так?",
     idle:       "",
-    no_mic:     "No mic found",
+    no_mic:     "Мiкрофон не знайдено",
 }
 
 function addMessage(text, role) {
@@ -143,7 +143,7 @@ async function loadCommands() {
     const list =document.getElementById("commands-list");
     list.innerHTML = "";
     if (!cmds.length) {
-        list.innerHTML = '<p class="cmd-empty">Oops! Looks like you haven\'t created any command yet.</p>';
+        list.innerHTML = '<p class="cmd-empty">Ой! Схоже, ви ще не створили жодної команди.</p>';
         return;
     }
     cmds.forEach((c, i) => {

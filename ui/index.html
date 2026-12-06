@@ -37,7 +37,7 @@
     </div>
 
     <div class="msg-input">
-      <input id="cmd" placeholder="Type command..." autofocus />
+      <input id="cmd" placeholder="Введiть команду..." autofocus />
       <div class="input-controls">
         <div class="left-controls">
           <button id="btn-mute" onclick="toggleMute()">
@@ -69,49 +69,49 @@
     <div class="settings-container">
 
       <!-- * models -->
-      <label>Model: <input id="set-model" type="text" placeholder="llama3.2:1b" /></label>
+      <label>Локальна модель: <input id="set-model" type="text" placeholder="llama3.2:1b" /></label>
       <p>
-        You can find the model names on
+        Можете знайти моделi на
         <a id="ollama-href" href="#" onclick="openExternal('https://ollama.com/library?sort=popular'); return false;">https://ollama.com</a>
       </p>
       
       
       <!-- * cloud api -->
-      <label>Gemini API key: <input id="set-gemini-key" type="text" /></label>
+      <label>Gemini API ключ: <input id="set-gemini-key" type="text" /></label>
 
       <!-- * whisper model -->
-      <label>Recognition model: <input id="set-whisper-model" type="text" placeholder="models/ggml-base.bin" /></label>
+      <label>Модель роспiзнавання мовлення: <input id="set-whisper-model" type="text" placeholder="models/ggml-base.bin" /></label>
 
       <hr>
 
       <!-- * assistant name -->
-      <label>Custom assistant name: <input id="set-assistant-name" type="text" placeholder="tom" /></label>
+      <label>Кастомне iм'я асистента: <input id="set-assistant-name" type="text" placeholder="tom" /></label>
       <button id="add-name-btn" type="button" onclick="addName()">Add name</button>
  
       <hr>
 
       <!-- * themes -->
-      <label>Primary: <input id="set-accent" type="color" /></label>
-      <label>Background: <input id="set-bg" type="color" /></label>
-      <label>Secondary: <input id="set-muted" type="color" /></label>
+      <label>Основний колiр: <input id="set-accent" type="color" /></label>
+      <label>Фоновий колiр: <input id="set-bg" type="color" /></label>
+      <label>Другорядний колiр: <input id="set-muted" type="color" /></label>
  
       <hr>
 
-      <button id="save-settings-btn" onclick="saveSettings()">Save settings</button>
+      <button id="save-settings-btn" onclick="saveSettings()">Зберегти</button>
     </div>
   </div>
 
   <!--! custom cmds -->
   <div id="page-commands" class="page">
     <div class="commands-container">
-      <h2>Custom commands</h2>
+      <h2>Кастомнi команди</h2>
 
       <div class="command-form">
-        <label>Command name: <input id="cmd-name" type="text" placeholder="Open terminal" /></label>
-        <label>Programm/path: <input id="cmd-path" type="text" placeholder="kitty" /></label>
+        <label>Назва команди: <input id="cmd-name" type="text" placeholder="Open terminal" /></label>
+        <label>Програма/шлях: <input id="cmd-path" type="text" placeholder="kitty" /></label>
  
         <div class="cmd-block">
-          <label>Triggers:</label>
+          <label>Тригери:</label>
           <div class="trigger-input">
             <input id="cmd-trigger-input" type="text" placeholder="terminal" />
             <button type="button" onclick="addTrigger()">+</button>
@@ -119,7 +119,7 @@
           <div id="trigger-chips" class="trigger-chips"></div>
         </div>
 
-        <button onclick="saveCommand()">Add</button>
+        <button onclick="saveCommand()">Створити</button>
       </div>
 
       <div id="commands-list"></div>
